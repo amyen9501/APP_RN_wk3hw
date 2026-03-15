@@ -33,7 +33,8 @@ const booklist = [
     title: "Yves Saint Laurent",
     author: "Suzy Menkes",
     image: book4img,
-    starImage: [star, star, star, star, star_empty]
+    starImage: [star, star, star, star, star_empty],
+    content:"A spectacular visual journey through 40 years of haute couture from one of the best-known and most trend-setting brands in fashion."
   },
   {
     id: 5,
@@ -79,7 +80,7 @@ export default function Index() {
           {booklist.slice(3, 6).map((book) => (
             <Pressable key={book.id} onPress={() => router.push({
               pathname:`/(tabs)/list/${book.id}`,
-              params:{ title:book.title, author: book.author, image: book.image, starImage: book.starImage }
+              params:{ title:book.title, author: book.author, image: book.image, starImage: book.starImage ? book.starImage.join(',') : null ,content: book.content}
             })}>
               <Image source={book.image} style={style.book} />
               <View style={style.starContainer}>
