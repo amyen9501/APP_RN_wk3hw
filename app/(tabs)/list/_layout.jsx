@@ -12,7 +12,7 @@ export default function ListStackLayout() {
                     title: ' ',
                     headerRight: () => (
                         <Pressable onPress={() => alert('還不能搜尋喔')}>
-                            <Ionicons name="search-outline" size={25} color="#000" style={{marginTop:30,marginRight:5  }} />
+                            <Ionicons name="search-outline" size={25} color="#000" style={{marginTop:15,marginRight:5  }} />
                         </Pressable>)
                 }}
             />
