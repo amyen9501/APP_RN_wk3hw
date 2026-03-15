@@ -29,7 +29,9 @@ export default function bookListDetail() {
       <Text style={styles.bookTitle}>{title}</Text>
       <Text style={styles.bookAuthor}>{author}</Text>
       {renderStars()}
-      <Text style={styles.contentText}>{content}</Text>
+      {content && (
+        <Text style={styles.contentText}>{content}</Text>
+      )}
       <Pressable style={styles.button} onPress={() => Alert.alert('尚未開放購買')}>
         <Text style={styles.buttonText}>Buy Now for $46.99</Text>
       </Pressable>
