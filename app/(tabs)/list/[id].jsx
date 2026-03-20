@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import React from 'react';
-import { Alert, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 export default function bookListDetail() {
   const { id, title, author, image, starImage, content } = useLocalSearchParams();
@@ -24,18 +24,20 @@ export default function bookListDetail() {
 
 
   return (
-    <View style={styles.container}>
-      <Image source={image} style={styles.bookImage} />
-      <Text style={styles.bookTitle}>{title}</Text>
-      <Text style={styles.bookAuthor}>{author}</Text>
-      {renderStars()}
-      {content && (
-        <Text style={styles.contentText}>{content}</Text>
-      )}
-      <Pressable style={styles.button} onPress={() => Alert.alert('尚未開放購買')}>
-        <Text style={styles.buttonText}>Buy Now for $46.99</Text>
-      </Pressable>
-    </View>
+    <ScrollView showsVerticalScrollIndicator={false}>
+      <View style={styles.container}>
+        <Image source={image} style={styles.bookImage} />
+        <Text style={styles.bookTitle}>{title}</Text>
+        <Text style={styles.bookAuthor}>{author}</Text>
+        {renderStars()}
+        {content && (
+          <Text style={styles.contentText}>{content}</Text>
+        )}
+        <Pressable style={styles.button} onPress={() => Alert.alert('尚未開放購買')}>
+          <Text style={styles.buttonText}>Buy Now for $46.99</Text>
+        </Pressable>
+      </View>
+    </ScrollView>
   )
 }
 
@@ -72,6 +74,7 @@ const styles = StyleSheet.create({
   },
   contentText: {
     marginTop: 20,
+    marginHorizontal: 20,
     fontSize: 16,
     lineHeight: 24,
     textAlign: "center",
@@ -82,6 +85,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     width: 240,
     height: 50,
+    marginBottom: 30,
   },
   buttonText: {
     color: "#ffffff",
@@ -94,7 +98,7 @@ const styles = StyleSheet.create({
   ratingText: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#666", 
+    color: "#666",
     marginLeft: 5,
   },
 })
